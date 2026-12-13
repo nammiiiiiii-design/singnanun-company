@@ -482,6 +482,8 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
 .track__scale b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(14.5px,1.3vw,16.5px);color:var(--terra);letter-spacing:-.01em;white-space:nowrap}
 .track__scale span{display:block;margin-top:2px;font-size:11.4px;letter-spacing:.05em;color:var(--muted-2);white-space:nowrap}
 .track__note{margin-top:clamp(16px,2vw,24px);font-size:12.8px;line-height:1.9;color:var(--muted);max-width:78ch}
+/* 고객사 요구로 이 실적 카드를 숨겨야 할 때: 카드에 hidden 속성을 주거나 data-hidden="true" 를 넣으면 됩니다. */
+#proof-case-enterprise[hidden],.proof-case[data-hidden="true"]{display:none!important}
 
 /* ─────────────  Clients  ───────────── */
 .clients-head{margin-top:clamp(44px,5.4vw,72px);padding-bottom:14px;border-bottom:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px}
@@ -571,17 +573,14 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
 /* ─────────────  Insights  ───────────── */
 .insights{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3vw,44px);align-items:start}
 .book{
-  display:grid;grid-template-columns:104px minmax(0,1fr);gap:clamp(18px,2.2vw,26px);
+  display:grid;grid-template-columns:clamp(110px,11vw,138px) minmax(0,1fr);gap:clamp(18px,2.2vw,26px);
   padding:clamp(22px,2.6vw,32px);border:1px solid var(--ink);background:var(--bg);
 }
 .book__cover{
-  aspect-ratio:3/4.2;background:var(--ink);color:#F7F5F0;padding:14px 12px;
-  display:flex;flex-direction:column;justify-content:space-between;
+  margin:0;aspect-ratio:845/1200;background:var(--bg-deep);overflow:hidden;
   box-shadow:6px 8px 0 rgba(27,35,54,.09);
 }
-.book__cover i{font-style:normal;font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.book__cover b{font-family:var(--serif);font-size:14px;font-weight:400;line-height:1.6;letter-spacing:-.02em}
-.book__cover span{font-size:8.5px;letter-spacing:.12em;color:rgba(255,255,255,.55)}
+.book__cover img{display:block;width:100%;height:100%;object-fit:cover}
 .book__body h3{font-family:var(--serif);font-size:clamp(17px,1.6vw,20px);font-weight:400;line-height:1.55;letter-spacing:-.02em}
 .book__body p{margin-top:10px;font-size:13.6px;line-height:1.85;color:var(--ink-soft)}
 .book__meta{margin-top:14px;font-size:11.5px;letter-spacing:.06em;color:var(--muted)}
@@ -714,6 +713,22 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
 }
 .modal__close .btn{padding:12px 22px;font-size:13.5px}
 
+/* 교육 문의 접수 완료 모달 — 기존 모달 체계(딥 네이비 · 웜 아이보리 · 둥근 모서리 · 부드러운 그림자) 그대로 */
+.modal--success{max-width:520px}
+.modal--success .modal__inner{padding:clamp(26px,3.4vw,40px)}
+.modal--success .modal__kicker{
+  display:flex;align-items:center;gap:10px;
+  font-size:9.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--terra);
+}
+.modal--success .modal__kicker::before{content:"";display:block;width:22px;height:1px;background:var(--sing);flex:none}
+.modal--success h2{
+  margin-top:14px;font-family:var(--serif);font-weight:400;
+  font-size:clamp(1.14rem,2.1vw,1.42rem);line-height:1.62;letter-spacing:-.028em;color:var(--ink);
+}
+.modal--success #inquirySuccessDesc{margin-top:12px;font-size:14px;line-height:1.92;color:var(--ink-soft)}
+.modal--success .modal__close{margin-top:26px;justify-content:flex-end;position:static;padding:0;background:none}
+.modal--success.is-open{display:block}
+
 /* ─────────────  Footer  ───────────── */
 .footer{background:var(--ink);color:rgba(255,255,255,.78);padding-block:clamp(44px,5.6vw,70px) 26px}
 .footer a{transition:color .3s var(--ease)}
@@ -812,8 +827,8 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
   .field__grid{grid-template-columns:1fr}
   .field__quote{grid-template-columns:1fr;gap:6px}
   .field__quote .q{font-size:34px}
-  .book{grid-template-columns:76px minmax(0,1fr);gap:16px}
-  .book__cover b{font-size:11.5px}
+  .book{grid-template-columns:1fr;gap:16px}
+  .book__cover{width:132px}
   .form__row{grid-template-columns:1fr}
   .form{padding:20px 16px}
   .form__actions .btn{width:100%}
@@ -948,9 +963,8 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
           <p class="hero__lead lead">HRD 실무 경험과 참여형 퍼실리테이션을 바탕으로 리더십, 커뮤니케이션, 셀프리더십 교육을 설계하고 진행합니다. 지식을 전달하는 데 그치지 않고, 교육생이 스스로 깨닫고 현업에서 실천할 수 있는 배움을 만듭니다.</p>
 
           <p class="hero__career">
-            <span class="hero__career-tag">전) 휴넷 마케팅 · HRD 사업 담당</span>
-            <span class="hero__career-yr">2007 — 2016</span>
-            <span class="hero__career-note">HRD 실무 10년. 기업의 교육 니즈를 읽고 과정을 기획·운영해 온 경험으로, 강의만이 아니라 니즈 분석과 설계부터 함께합니다.</span>
+            <span class="hero__career-tag">HRD 실무 10년, 교육 기획부터 현장까지.</span>
+            <span class="hero__career-note">기업의 교육 니즈 분석과 과정 기획·운영 경험을 바탕으로, 조직의 목표와 구성원의 특성을 고려한 맞춤형 교육을 설계합니다.</span>
           </p>
 
           <div class="hero__cta">
@@ -959,11 +973,11 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
           </div>
 
           <p class="hero__chips">
-            <span>HRD 실무 <b>10년</b></span>
-            <span>인증 퍼실리테이터 <b>KCF CF</b></span>
-            <span>전문 코치 <b>KAC</b></span>
-            <span>저자</span>
-            <span>전국 출강</span>
+            <span><b>HRD 실무 10년</b></span>
+            <span>인증 퍼실리테이터 <b>CF</b></span>
+            <span>인증코치 <b>KAC</b></span>
+            <span>저서 출간</span>
+            <span>기업·공공기관 교육</span>
           </p>
         </div>
       </div>
@@ -978,13 +992,13 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
           <p class="eyebrow eyebrow--light"><span class="num">02</span> Proof</p>
           <p class="proof__title">강의의 완성도를 넘어,<br>사람과 조직의 변화를 설계합니다.</p>
         </div>
-        <p class="proof__intro">휴넷에서 보낸 HRD 실무 10년, 차수와 인원으로 남은 현장 실적, 그리고 인증과 저서. 교육을 맡기시기 전에 확인하실 수 있는 근거를 한자리에 모았습니다.</p>
+        <p class="proof__intro">10년의 HRD 실무 경험과 축적된 기업교육 실적, 전문 자격과 저서. 교육 기획부터 현장 운영까지, 신나는컴퍼니의 전문성을 뒷받침하는 근거입니다.</p>
       </div>
       <div class="proof__grid">
         <article class="proof__item reveal">
           <p class="proof__k">Experience</p>
           <h3>HRD 실무 10년</h3>
-          <p>전) 휴넷 마케팅 · HRD 사업 담당 (2007—2016)<br>기업의 교육 니즈를 읽고 과정을 기획·운영</p>
+          <p>기업교육 니즈 분석 · 과정 기획 및 운영<br>교육 기획과 현장 실행을 연결하는 HRD 전문성</p>
         </article>
         <article class="proof__item reveal" data-d="1">
           <p class="proof__k">Track record</p>
@@ -993,8 +1007,8 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
         </article>
         <article class="proof__item reveal" data-d="2">
           <p class="proof__k">Certified</p>
-          <h3>KCF CF · KAC<br>ICPI 심사위원</h3>
-          <p>한국퍼실리테이터협회 인증 퍼실리테이터 · 한국코치협회 전문 코치 · ICPI(강사전문자격) 심사위원</p>
+          <h3>KFA CF · KAC</h3>
+          <p>한국퍼실리테이터협회 인증퍼실리테이터<br>한국코치협회 인증코치</p>
         </article>
         <article class="proof__item reveal">
           <p class="proof__k">Award</p>
@@ -1255,7 +1269,7 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
 
       <div class="design">
         <div class="design__note reveal">
-          <p>휴넷에서 마케팅과 HRD 사업을 담당하던 2007년부터 2016년까지는, 기업이 교육을 찾는 이유를 가장 가까이에서 본 시간이었습니다. 어떤 조직이 어떤 순간에 교육을 필요로 하는지, 그 요구가 교육장에서 어떻게 어긋나는지를 지켜보며 과정을 기획하고 운영했습니다.</p>
+          <p>기업교육 현장에서 보낸 10년은, 기업이 교육을 찾는 이유를 가장 가까이에서 본 시간이었습니다. 어떤 조직이 어떤 순간에 교육을 필요로 하는지, 그 요구가 교육장에서 어떻게 어긋나는지를 지켜보며 과정을 기획하고 운영했습니다.</p>
           <p>지금은 그 경험을 강의 앞단에 씁니다. 담당자와 먼저 이야기하고, 교육 대상과 조직의 상황을 확인한 뒤, 검증된 콘텐츠 중에서 지금 필요한 모듈을 골라 다시 엮습니다.</p>
           <p class="design__deliv"><b>함께 드리는 것</b>사전 니즈 인터뷰 · 과정 구성안(모듈·시간 배분) · 교안과 활동지 · 현업 적용 과제</p>
         </div>
@@ -1314,10 +1328,11 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
           <p class="track__course">전문인력 역량향상과정<small>전문인력</small></p>
           <p class="track__scale"><b>24차수 · 700여 명</b><span>2025</span></p>
         </li>
-        <li class="track__row reveal">
-          <div class="track__org"><b>기아</b><span class="track__sector">자동차</span></div>
-          <p class="track__course">핵심가치내재화 워크숍<small>전 직급 · 우수 FT</small></p>
-          <p class="track__scale"><span>2024 — 현재</span></p>
+        <li class="track__row reveal proof-case proof-case--enterprise" id="proof-case-enterprise"
+            data-proof-case="enterprise" data-client="국내 대기업" data-nda="true">
+          <div class="track__org"><b>국내 대기업</b><span class="track__sector">제조</span></div>
+          <p class="track__course">조직문화 및 핵심가치 내재화 워크숍<small>참여형 워크숍</small></p>
+          <p class="track__scale"></p>
         </li>
         <li class="track__row reveal">
           <div class="track__org"><b>한국전력공사</b><span class="track__sector">공공 · 에너지</span></div>
@@ -1345,7 +1360,7 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
       <div class="clients">
         <div>
           <p class="clients__cat">Industry <b>대기업 · 제조 / IT</b></p>
-          <p class="clients__list">삼성전자&nbsp;· SK하이닉스&nbsp;· LG전자&nbsp;· 현대자동차&nbsp;· 기아&nbsp;· HD현대중공업&nbsp;· HD현대오일뱅크&nbsp;· 현대모비스&nbsp;· 현대오토에버&nbsp;· 현대로템&nbsp;· 현대엔지니어링&nbsp;· 포스코이앤씨&nbsp;· 롯데건설&nbsp;· 롯데케미칼&nbsp;· 한화에어로스페이스&nbsp;· 에쓰오일&nbsp;· 보쉬렉스로스코리아</p>
+          <p class="clients__list">삼성전자&nbsp;· SK하이닉스&nbsp;· LG전자&nbsp;· 현대자동차&nbsp;· HD현대중공업&nbsp;· HD현대오일뱅크&nbsp;· 현대모비스&nbsp;· 현대오토에버&nbsp;· 현대로템&nbsp;· 현대엔지니어링&nbsp;· 포스코이앤씨&nbsp;· 롯데건설&nbsp;· 롯데케미칼&nbsp;· 한화에어로스페이스&nbsp;· 에쓰오일&nbsp;· 보쉬렉스로스코리아</p>
           <p class="clients__more">外 다수</p>
         </div>
         <div>
@@ -1426,17 +1441,17 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
         <div class="about__body">
           <p class="eyebrow"><span class="num">08</span> About the Director</p>
           <h2>현장에서 검증된 설계,<br>끝까지 남는 경험.</h2>
-          <p class="lead">신나는컴퍼니는 참여형 퍼실리테이션을 기반으로 교육을 설계하고, 대표가 직접 출강합니다. 대표 남미현은 휴넷에서 HRD 사업을 담당하던 시절부터 지금까지, 기업과 공공기관의 교육 현장에서 리더십과 커뮤니케이션 과정을 진행해 왔습니다.</p>
+          <p class="lead">신나는컴퍼니는 10년의 HRD 실무 경험과 기업교육 현장 경험을 바탕으로 사람과 조직의 성장을 설계합니다. 참여형 퍼실리테이션을 기반으로 교육을 설계하며, 대표 남미현이 직접 출강합니다.</p>
 
           <div class="career">
             <h3>경력 · 활동</h3>
             <dl>
-              <div><dt>2007 — 2016</dt><dd>휴넷 마케팅 · HRD 사업 담당<em>기업 교육 니즈 분석, 과정 기획·운영</em></dd></div>
+              <div><dt>2007 — 2016</dt><dd>前 휴넷 마케팅 · HRD 사업 · 대외협력</dd></div>
               <div><dt>현재</dt><dd>신나는컴퍼니 대표</dd></div>
               <div><dt>현재</dt><dd>기업교육 강사 · 퍼실리테이터</dd></div>
-              <div><dt>현재</dt><dd>한국퍼실리테이터협회 인증 퍼실리테이터 (KCF CF)</dd></div>
-              <div><dt>현재</dt><dd>한국코치협회 전문 코치 (KAC)</dd></div>
-              <div><dt>현재</dt><dd>ICPI(강사전문자격) 심사위원</dd></div>
+              <div><dt>현재</dt><dd>한국퍼실리테이터협회 인증퍼실리테이터 (KFA CF)</dd></div>
+              <div><dt>현재</dt><dd>한국코치협회 인증코치 (KAC)</dd></div>
+              <div><dt>활동</dt><dd>前 ICPI 강사전문자격 심사위원</dd></div>
             </dl>
           </div>
 
@@ -1460,9 +1475,8 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
           <div class="side-card">
             <h3>자격</h3>
             <ul class="side-list">
-              <li>한국퍼실리테이터협회 인증퍼실리테이터 (KCF CF)</li>
-              <li>한국코치협회 전문 코치 (KAC)</li>
-              <li>ICPI(강사전문자격) 심사위원</li>
+              <li>한국퍼실리테이터협회 인증퍼실리테이터 (KFA CF)</li>
+              <li>한국코치협회 인증코치 (KAC)</li>
               <li>버크만 디브리퍼 (Birkman Debriefer)</li>
               <li>MBTI 일반강사</li>
               <li>평생교육사</li>
@@ -1499,11 +1513,9 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
 
       <div class="insights">
         <article class="book reveal">
-          <div class="book__cover" aria-hidden="true">
-            <i>Essay</i>
-            <b>나는 나를<br>다시 키우기로<br>했다</b>
-            <span>남미현 · 2025</span>
-          </div>
+          <figure class="book__cover">
+            <img src="assets/book-cover.jpg" width="700" height="994" alt="『나는 나를 다시 키우기로 했다』 책 표지 — 남미현 지음, 지식과 감성" loading="lazy" decoding="async">
+          </figure>
           <div class="book__body">
             <h3>『나는 나를 다시 키우기로 했다』</h3>
             <p>자기 자신을 다시 세우는 과정을 담은 셀프리더십 에세이. 강의실에서 만난 사람들의 고민과, 저자 자신이 나를 키워 온 시간이 겹쳐 있습니다.</p>
@@ -1513,21 +1525,21 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
 
         <div>
           <div class="links">
-            <!-- ▼ 블로그·SNS 주소: 페이지 아래 SITE_CONFIG 의 BLOG_URL / SNS_URL 에 주소를 넣으면 바로 연결됩니다. -->
-            <button class="linkcard" type="button" id="blogCard" data-url="" data-state="soon" data-track="blog_click">
+            <!-- 블로그·인스타그램: 페이지 아래 SITE_CONFIG 의 BLOG_URL / SNS_URL 과 같은 주소입니다. -->
+            <a class="linkcard" id="blogCard" href="https://blog.naver.com/singnanun/" target="_blank" rel="noopener noreferrer" data-track="blog_click">
               <span class="linkcard__t">
                 <b>네이버 블로그</b>
                 <span>교육 현장에서의 관찰과 생각을 기록합니다</span>
               </span>
               <span class="linkcard__arw" aria-hidden="true">↗</span>
-            </button>
-            <button class="linkcard" type="button" id="snsCard" data-url="" data-state="soon" data-track="sns_click">
+            </a>
+            <a class="linkcard" id="snsCard" href="https://www.instagram.com/differentme_da" target="_blank" rel="noopener noreferrer" data-track="sns_click">
               <span class="linkcard__t">
-                <b>SNS</b>
+                <b>인스타그램</b>
                 <span>강의 소식과 짧은 글을 올립니다</span>
               </span>
               <span class="linkcard__arw" aria-hidden="true">↗</span>
-            </button>
+            </a>
           </div>
           <p class="linkcard__msg" id="linkMsg" role="status" aria-live="polite"></p>
         </div>
@@ -1675,6 +1687,8 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
         <h4>Contact</h4>
         <ul>
           <li><a href="mailto:hansol0411@naver.com">hansol0411@naver.com</a></li>
+          <li><a href="https://blog.naver.com/singnanun/" target="_blank" rel="noopener noreferrer">네이버 블로그</a></li>
+          <li><a href="https://www.instagram.com/differentme_da" target="_blank" rel="noopener noreferrer">인스타그램</a></li>
           <li><a href="#programs">교육과정</a></li>
           <li><a href="#track">주요 실적</a></li>
           <li><a href="#insights">인사이트</a></li>
@@ -1743,13 +1757,25 @@ body.nav-open .nav__panel{opacity:1;visibility:visible}
   </div>
 </dialog>
 
+<!-- 교육 문의 접수 완료 -->
+<dialog class="modal modal--success" id="inquiry-success-dialog" aria-labelledby="inquirySuccessTitle" aria-describedby="inquirySuccessDesc">
+  <div class="modal__inner">
+    <p class="modal__kicker">Inquiry Received</p>
+    <h2 id="inquirySuccessTitle">교육 문의가 정상적으로 접수되었습니다.</h2>
+    <p id="inquirySuccessDesc">보내주신 문의 내용을 확인한 후 연락드리겠습니다. 신나는컴퍼니에 관심을 가져주셔서 감사합니다.</p>
+    <div class="modal__close">
+      <button class="btn btn--solid" type="button" id="inquirySuccessClose">확인</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 /* ───────── 설정 ─────────
    주소나 ID를 여기에 넣으면 페이지 전체(링크·수집·분석)에 반영됩니다. */
 window.SITE_CONFIG = {
   EMAIL: 'hansol0411@naver.com',
-  BLOG_URL: '',                 // 예: 'https://blog.naver.com/아이디'
-  SNS_URL: '',                  // 예: 'https://www.instagram.com/아이디'
+  BLOG_URL: 'https://blog.naver.com/singnanun/',   // 네이버 블로그
+  SNS_URL: 'https://www.instagram.com/differentme_da',   // 인스타그램
   GOOGLE_SCRIPT_ENDPOINT: 'https://script.google.com/macros/s/AKfycbzygrYdJLgXr9QiJNeO_-BA9RoxJfmiS-HxtY3OGpZIivYLDE_k0Ym8ooWMe4LjL1Hd/exec',   // 구글 스프레드시트 Apps Script 웹 앱 URL (google-apps-script.js 참고)
   GA_MEASUREMENT_ID: ''         // 예: 'G-XXXXXXXXXX'
 };
@@ -2018,7 +2044,62 @@ window.SITE_CONFIG = {
   function setBusy(busy){
     submitBtn.disabled = !!busy;
     submitBtn.setAttribute('aria-busy', busy ? 'true' : 'false');
-    submitBtn.innerHTML = busy ? '보내는 중…' : BTN_HTML;
+    submitBtn.innerHTML = busy ? '문의 접수 중...' : BTN_HTML;
+  }
+
+  /* ── 접수 완료 모달 (서버가 {ok:true} 로 응답했을 때만 연다) ── */
+  var successDialog = document.getElementById('inquiry-success-dialog');
+  var successClose = document.getElementById('inquirySuccessClose');
+  var lastFocus = null;
+  function showSuccessDialog(){
+    if (!successDialog) return;
+    var ae = document.activeElement;
+    /* 버튼 문구를 바꾸면 포커스가 body로 떨어지므로, 그때는 보낸이 버튼으로 돌려준다 */
+    lastFocus = (ae && ae !== document.body && ae.focus) ? ae : submitBtn;
+    if (typeof successDialog.showModal === 'function') {
+      if (!successDialog.open) successDialog.showModal();
+    } else {
+      successDialog.setAttribute('open','');
+      successDialog.classList.add('is-open');
+    }
+    if (successClose) successClose.focus();
+  }
+  function closeSuccessDialog(){
+    if (!successDialog) return;
+    if (typeof successDialog.close === 'function' && successDialog.open) successDialog.close();
+    else {
+      successDialog.removeAttribute('open');
+      successDialog.classList.remove('is-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+  }
+  if (successDialog) {
+    if (successClose) successClose.addEventListener('click', closeSuccessDialog);
+    /* 바깥(배경) 클릭으로 닫기 */
+    successDialog.addEventListener('click', function(e){
+      if (e.target === successDialog) closeSuccessDialog();
+    });
+    /* ESC 닫기 — 기본 동작도 닫기이므로 그대로 둔다 */
+    successDialog.addEventListener('cancel', function(e){
+      if (e.cancelable) e.preventDefault();
+      closeSuccessDialog();
+    });
+    /* 닫힌 뒤 포커스를 보낸이 버튼으로 되돌린다 */
+    successDialog.addEventListener('close', function(){
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    });
+    /* 포커스 트랩: 모달 안에서 Tab이 돈다 */
+    successDialog.addEventListener('keydown', function(e){
+      if (e.key !== 'Tab') return;
+      var nodes = successDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      var list = Array.prototype.filter.call(nodes, function(el){
+        return !el.disabled && el.getClientRects().length > 0;
+      });
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
   }
 
   form.addEventListener('submit', function(e){
@@ -2067,26 +2148,37 @@ window.SITE_CONFIG = {
 
     setBusy(true);
     setStatus('문의를 접수하고 있습니다.', 'ok');
+
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function(){ controller.abort(); }, 25000) : 0;
+
     fetch(CFG.GOOGLE_SCRIPT_ENDPOINT, {
       method: 'POST',
       headers: {'Content-Type': 'text/plain;charset=utf-8'},
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
     }).then(function(res){
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     }).then(function(data){
+      /* 서버가 성공을 확인해 주지 않으면 성공으로 처리하지 않는다 */
       if (!data || data.ok !== true) throw new Error('rejected');
       rememberSent(sig);
       track('inquiry_submit', {mode: 'sheet', program: payload.program || 'none'});
       if (data.duplicate) {
-        setStatus('같은 내용의 문의가 방금 접수되었습니다. 담당자가 확인한 뒤 회신드리겠습니다.', 'ok');
+        setStatus('같은 내용의 문의가 이미 접수되어 있습니다. 담당자가 확인한 뒤 회신드리겠습니다.', 'ok');
       } else {
-        setStatus('문의가 정상적으로 접수되었습니다. 확인 후 1~2일 안에 회신드리겠습니다.', 'ok');
+        setStatus('문의가 정상적으로 접수되었습니다.', 'ok');
       }
+      /* 접수가 확인된 뒤에만 입력 항목을 비우고 완료 모달을 띄운다 */
       form.reset();
+      markMissing([]);
+      showSuccessDialog();
     }).catch(function(){
-      setStatus('접수가 되지 않았습니다. 아래 “문의 내용 복사”로 내용을 복사해 ' + CFG.EMAIL + ' 으로 보내주세요.', 'warn');
+      /* 실패(네트워크·HTTP·{ok:false}·시간 초과) — 적어 놓은 내용은 그대로 둔다 */
+      setStatus('문의가 접수되지 않았습니다. 잠시 후 다시 보내주세요. 계속 되지 않으면 이메일(' + CFG.EMAIL + ')로 같은 내용을 보내주시거나, 아래 “문의 내용 복사”로 내용을 복사해 보내주세요.', 'warn');
     }).then(function(){
+      if (timer) window.clearTimeout(timer);
       setBusy(false);
     });
   });
@@ -2154,25 +2246,36 @@ window.SITE_CONFIG = {
     if (e.target === modal) closeModal();
   });
 
-  /* ── 블로그 · SNS 링크 ── */
+  /* ── 블로그 · 인스타그램 링크 ── */
   var links = [
     {el: document.getElementById('blogCard'), url: CFG.BLOG_URL, label: '네이버 블로그'},
-    {el: document.getElementById('snsCard'), url: CFG.SNS_URL, label: 'SNS'}
+    {el: document.getElementById('snsCard'), url: CFG.SNS_URL, label: '인스타그램'}
   ];
   var linkMsg = document.getElementById('linkMsg');
   links.forEach(function(item){
-    if (item.url) item.el.setAttribute('data-url', item.url);
-    var isSoon = !item.el.getAttribute('data-url');
+    if (!item.el) return;
+    var isAnchor = item.el.tagName === 'A';
+    if (item.url) {
+      item.el.setAttribute('data-url', item.url);
+      if (isAnchor) {
+        item.el.setAttribute('href', item.url);
+        item.el.setAttribute('target', '_blank');
+        item.el.setAttribute('rel', 'noopener noreferrer');
+      }
+    }
+    var isSoon = !item.url;
     item.el.setAttribute('data-state', isSoon ? 'soon' : 'live');
-    item.el.addEventListener('click', function(){
-      var url = item.el.getAttribute('data-url');
+    item.el.addEventListener('click', function(e){
+      var url = item.url;
       if (!url) {
+        if (isAnchor) e.preventDefault();
         linkMsg.textContent = item.label + ' 주소를 준비하고 있습니다. 교육 문의로 알려 주시면 바로 안내드리겠습니다.';
         return;
       }
       linkMsg.textContent = '';
       track('outbound_click', {target: item.label});
-      window.open(url, '_blank', 'noopener');
+      if (isAnchor) return;   /* 링크(<a>)는 브라우저 기본 이동을 그대로 둔다 */
+      window.open(url, '_blank', 'noopener,noreferrer');
     });
   });
 
